@@ -22,12 +22,20 @@ Five drones publish their position, battery and mode every second. A gateway for
 | `docs/interview-notes.md` | What each step teaches |
 | `.claude/settings.json` | Agent permissions (e.g. never read `.env`) |
 | `.env.example` | Settings to copy into your own `.env` |
+| `.pre-commit-config.yaml` | Git hooks: secret scanning before every commit |
+| `.github/workflows/` | CI: secret scan on every push |
 | `docker-compose.yml` | Starts the services (now: the MQTT broker) |
 | `infra/mosquitto/` | Broker config |
 
 ## Run it
 
-Requires Docker.
+Requires Docker. One-time setup after cloning:
+
+```bash
+uv tool install pre-commit   # git hook manager
+pre-commit install           # activates the secret-scanning hook for this clone
+```
+
 
 ```bash
 docker compose up -d                      # start the MQTT broker

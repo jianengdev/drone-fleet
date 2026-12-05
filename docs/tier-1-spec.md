@@ -66,7 +66,9 @@ Full details are in `docs/messaging.md`. The machine-readable schema goes in `co
 |---|---|---|
 | Context file for every agent | `AGENTS.md` (+ `CLAUDE.md` pointer) | Step 0 ✓ |
 | Permissions: agent can't read `.env` | `.claude/settings.json` | Step 0 ✓ |
-| Hooks (format, lint, secret guard) | `.claude/settings.json` + scripts | Decided together once there's code |
+| Git hook: secret scan (Gitleaks via pre-commit) | `.pre-commit-config.yaml` | Step 1 ✓ |
+| CI: secret scan (Gitleaks Action) | `.github/workflows/secret-scan.yml` | Step 1 ✓ |
+| Claude Code hooks (format, lint) | `.claude/settings.json` + scripts | Decided together once there's code |
 | Skills | `.claude/skills/<name>/SKILL.md` | Only when a procedure repeats |
 | Subagents | `.claude/agents/<name>.md` | When an isolated job is worth it (e.g. contract review) |
 | CI: tests, secret scan, agent PR review, EN/ES docs check | `.github/workflows/` | Designed together, after the first tests exist |
@@ -90,7 +92,10 @@ Full details are in `docs/messaging.md`. The machine-readable schema goes in `co
 | Go | Geofence service in Tier 2; then an optional Go gateway to benchmark against Node | Go gets a real job, then a like-for-like comparison |
 | Measuring | Light now (`ts`, `seq`, gateway logs); Prometheus/Grafana or OpenTelemetry later | Measure a baseline before changing anything |
 | Agent context | `AGENTS.md` as the source of truth, `CLAUDE.md` points to it | Works across Claude Code, Codex, Cursor… |
-| Future experiments | JSON vs Protobuf; NATS vs Kafka; Node vs Go gateway | Each one measured against the baseline |
+| Future experiments | JSON vs Protobuf; NATS vs Kafka; Node vs Go gateway; LLM models compared on cost and reliability | Each one measured against the baseline |
+| Secrets | SOPS + age, set up when the first real secret appears (Tier 2) | Free, no account, encrypted in git, key stays outside the repo |
+| LLM for agents | Provider behind an adapter: Gemini free tier first, Ollama (local) as fallback | Free; easy to compare models |
+| Secret scanning | Gitleaks: pre-commit hook + GitHub Action | Free (MIT), fast; CI catches what local hooks miss |
 
 ## 9. Build steps (to-do)
 

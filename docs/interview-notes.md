@@ -11,3 +11,8 @@ One or two lines per step: the concept, the decision, the trade-off.
 
 - **Broker = post office:** publishers and subscribers never know about each other; they only know topics. That decoupling is why we can add or swap services later without touching the drones. Wildcards: `+` matches one level (`fleet/drones/+/telemetry`), `#` matches everything below (`fleet/#`).
 - **Secure defaults, explicit exceptions:** Mosquitto 2 refuses connections until you configure a listener. We allow anonymous access *only* because the port is bound to `127.0.0.1`. Trade-off: simple local dev now, login in Tier 2 when commands make it matter.
+
+## Step 1b · Secret scanning
+
+- **Git hook vs agent hook:** a git pre-commit hook guards *every* commit (human or any AI tool). A Claude Code hook guards the *agent's actions* (before/after a tool call) and only works in Claude Code. Secret scanning belongs in git, so it protects against every source.
+- **Two layers:** Gitleaks as a pre-commit hook (fast, scans only staged changes, but can be skipped or not installed) + Gitleaks in GitHub Actions (scans full history on every push). Trade-off: occasional false positives, handled with an allowlist rather than by disabling the scan.
