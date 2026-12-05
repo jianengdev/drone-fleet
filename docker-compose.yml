@@ -1,0 +1,11 @@
+services:
+  mosquitto:
+    # Major version pinned: Mosquitto 2 requires an explicit listener (see mosquitto.conf).
+    image: eclipse-mosquitto:2
+    ports:
+      # Bound to 127.0.0.1 = reachable only from this machine (the broker is dev-only, no login yet).
+      - "127.0.0.1:1883:1883"
+    volumes:
+      # Read-only: the container can't change our config.
+      - ./infra/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    restart: unless-stopped

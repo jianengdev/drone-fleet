@@ -6,7 +6,7 @@ This file is the single source of truth. `CLAUDE.md` only points here.
 ## The project
 
 A control center for a fleet of simulated drones flying over Valencia.
-Portfolio and interview prep for two ETRA I+D roles: Fullstack Engineer (Node, React, Python, MQTT/NATS/RabbitMQ, drones, IoT) and AI Engineer (agents, skills, MCP, subagents, hooks).
+A portfolio project covering two skill sets: fullstack IoT engineering (Node, React, Python, MQTT/NATS/RabbitMQ, drones) and AI-agent engineering (agents, skills, MCP, subagents, hooks).
 
 - Current scope and steps: `docs/tier-1-spec.md`
 - Every message and topic: `docs/messaging.md`
@@ -21,7 +21,7 @@ Portfolio and interview prep for two ETRA I+D roles: Fullstack Engineer (Node, R
 
 ## Learning mode (always on)
 
-Jianeng uses this project to learn and to explain every part in an interview. For each step:
+Jianeng uses this project to learn, and to be able to explain every part of it. For each step:
 
 1. **Before coding:** explain in plain words what we're building, which concept it teaches, and why this approach.
 2. **While coding:** readable over clever. Comment the *why*, not the *what*.
