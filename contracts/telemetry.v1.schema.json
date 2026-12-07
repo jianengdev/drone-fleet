@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "telemetry.v1.schema.json",
+  "title": "Drone telemetry v1",
+  "description": "One snapshot of a drone's state. Published on MQTT topic fleet/drones/{droneId}/telemetry about once per second. Explained in docs/messaging.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion", "droneId", "seq", "ts", "position",
+    "altitudeM", "headingDeg", "speedMps", "batteryPct", "mode", "state"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1, "description": "Contract version." },
+    "droneId": { "type": "string", "pattern": "^drone-[0-9]{2,}$", "description": "e.g. drone-01" },
+    "seq": { "type": "integer", "minimum": 0, "description": "Counts up by 1 per message from this drone; gaps mean lost messages." },
+    "ts": { "type": "string", "format": "date-time", "description": "ISO 8601 UTC time the drone created the message." },
+    "position": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lat", "lon"],
+      "properties": {
+        "lat": { "type": "number", "minimum": -90, "maximum": 90, "description": "Degrees" },
+        "lon": { "type": "number", "minimum": -180, "maximum": 180, "description": "Degrees" }
+      }
+    },
+    "altitudeM": { "type": "number", "minimum": 0, "description": "Metres" },
+    "headingDeg": { "type": "number", "minimum": 0, "exclusiveMaximum": 360, "description": "0 = north, clockwise" },
+    "speedMps": { "type": "number", "minimum": 0, "description": "Metres per second" },
+    "batteryPct": { "type": "number", "minimum": 0, "maximum": 100 },
+    "mode": { "enum": ["patrol", "waypoints", "random"] },
+    "state": { "enum": ["flying", "returning", "charging"] }
+  }
+}

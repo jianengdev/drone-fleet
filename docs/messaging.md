@@ -13,7 +13,7 @@ Change this file and the matching schema in `contracts/` together.
 | Subscribers | gateway (`fleet/drones/+/telemetry`) |
 | QoS | 0: a lost reading is replaced a second later |
 | Retained | No: an old position is useless |
-| Schema | `contracts/telemetry.v1.schema.json` (from step 2) |
+| Schema | `contracts/telemetry.v1.schema.json` |
 
 Payload (JSON):
 

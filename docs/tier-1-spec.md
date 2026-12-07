@@ -102,7 +102,7 @@ Full details are in `docs/messaging.md`. The machine-readable schema goes in `co
 Each step ends runnable, committed and noted in `docs/interview-notes.md`.
 
 - [x] **0 · Skeleton.** AGENTS.md, CLAUDE.md, permissions, `.gitignore`, `.env.example`, docs. *Done when:* Jianeng pushes the first commit to GitHub.
-- [ ] **1 · Broker up.** Mosquitto in Docker Compose. *Done when:* a message published by hand with `mosquitto_pub` shows up in `mosquitto_sub -t 'fleet/#'`.
+- [x] **1 · Broker up.** Mosquitto in Docker Compose. *Done when:* a message published by hand with `mosquitto_pub` shows up in `mosquitto_sub -t 'fleet/#'`.
 - [ ] **2 · One drone.** One drone flies waypoints and publishes once a second, plus the first JSON Schema. *Done when:* `mosquitto_sub` shows `drone-01` with `seq` counting up.
 - [ ] **3 · Five drones.** Config file, all three modes. *Done when:* 5 drones appear. *Experiment:* tick time at 5, 100 and 1,000 drones.
 - [ ] **4 · Battery.** *Done when:* a drone goes flying → returning → charging → flying.

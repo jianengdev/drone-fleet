@@ -1,0 +1,24 @@
+# Runs the simulator's tests (navigation + contract test) whenever the simulator
+# or a shared contract changes. A failing contract test blocks drift between services.
+name: simulator-tests
+
+on:
+  push:
+    paths: ["simulator/**", "contracts/**", ".github/workflows/simulator-tests.yml"]
+  pull_request:
+    paths: ["simulator/**", "contracts/**", ".github/workflows/simulator-tests.yml"]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: simulator
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v10.4.2  # exact version pinned: this repo pins tool versions on purpose
+        with:
+          enable-cache: true
+      - run: uv sync --locked  # --locked: fail if uv.lock is out of date instead of silently changing it
+      - run: uv run pytest

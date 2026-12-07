@@ -1,0 +1,26 @@
+[project]
+name = "drone-simulator"
+version = "0.1.0"
+description = "Simulated drones that publish telemetry over MQTT."
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "aiomqtt>=2.4",
+    "pydantic>=2.12",
+]
+
+[project.scripts]
+drone-simulator = "drone_simulator.main:run"
+
+[dependency-groups]
+dev = [
+    "pytest>=9",
+    "jsonschema[format]>=4.25",
+]
+
+[build-system]
+requires = ["uv_build>=0.11,<0.12"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

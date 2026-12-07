@@ -16,3 +16,8 @@ One or two lines per step: the concept, the decision, the trade-off.
 
 - **Git hook vs agent hook:** a git pre-commit hook guards *every* commit (human or any AI tool). A Claude Code hook guards the *agent's actions* (before/after a tool call) and only works in Claude Code. Secret scanning belongs in git, so it protects against every source.
 - **Two layers:** Gitleaks as a pre-commit hook (fast, scans only staged changes, but can be skipped or not installed) + Gitleaks in GitHub Actions (scans full history on every push). Trade-off: occasional false positives, handled with an allowlist rather than by disabling the scan.
+
+## Step 2 · One drone
+
+- **Ports and adapters:** the drone code calls a `TelemetryPublisher` interface; `MqttTelemetryPublisher` is the only file that imports aiomqtt. Reconnects live in the adapter, so the drone keeps flying while the broker is down and dropped messages show up as gaps in `seq`. Trade-off: one more file, but swapping MQTT for NATS/Kafka touches one place.
+- **Contract testing:** Pydantic builds messages (typed, snake_case in Python, camelCase on the wire) and a test validates its output against the shared JSON Schema. The neutral schema stays the source of truth; CI fails if Python drifts from it. Testing strategy: test behaviour and contracts at the boundaries, not every line.

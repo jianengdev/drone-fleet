@@ -2,7 +2,7 @@
 
 A control center for a fleet of simulated drones flying over Valencia, built step by step with an AI-agent workflow.
 
-> **Status:** Tier 1 in progress, step 1 (MQTT broker).
+> **Status:** Tier 1 in progress, step 2 (one drone publishing telemetry).
 
 ## What it will do (Tier 1)
 
@@ -24,6 +24,8 @@ Five drones publish their position, battery and mode every second. A gateway for
 | `.env.example` | Settings to copy into your own `.env` |
 | `.pre-commit-config.yaml` | Git hooks: secret scanning before every commit |
 | `.github/workflows/` | CI: secret scan on every push |
+| `simulator/` | Python drones (see its README) |
+| `contracts/` | Message contracts as JSON Schema, shared by every service |
 | `docker-compose.yml` | Starts the services (now: the MQTT broker) |
 | `infra/mosquitto/` | Broker config |
 
@@ -43,3 +45,5 @@ docker compose exec mosquitto mosquitto_sub -t 'fleet/#' -v      # terminal 1: l
 docker compose exec mosquitto mosquitto_pub -t fleet/test -m hi  # terminal 2: publish a test message
 docker compose down                       # stop
 ```
+
+Then start a drone: `cd simulator && uv run drone-simulator` (details in `simulator/README.md`).
