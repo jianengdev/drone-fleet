@@ -36,7 +36,9 @@ async def fly_and_publish(drone: Drone, publisher: TelemetryPublisher) -> None:
 
 async def run_simulator() -> None:
     settings = load_settings()
-    publisher = MqttTelemetryPublisher(settings.mqtt_host, settings.mqtt_port, client_id="drone-simulator")
+    publisher = MqttTelemetryPublisher(
+        settings.mqtt_host, settings.mqtt_port, client_id="drone-simulator"
+    )
     drone = Drone(drone_id="drone-01", waypoints=VALENCIA_TOUR)
     # TaskGroup: if one task crashes, the others are cancelled and the error surfaces (no silent failures).
     async with asyncio.TaskGroup() as tasks:

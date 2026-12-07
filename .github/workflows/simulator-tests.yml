@@ -1,5 +1,5 @@
-# Runs the simulator's tests (navigation + contract test) whenever the simulator
-# or a shared contract changes. A failing contract test blocks drift between services.
+# Runs the simulator's checks whenever the simulator or a shared contract changes:
+# formatting, then tests (navigation + contract test). A failing contract test blocks drift between services.
 name: simulator-tests
 
 on:
@@ -21,4 +21,5 @@ jobs:
         with:
           enable-cache: true
       - run: uv sync --locked  # --locked: fail if uv.lock is out of date instead of silently changing it
+      - run: uv run ruff format --check .  # same formatter the agent hook uses; catches hand edits too
       - run: uv run pytest

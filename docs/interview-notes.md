@@ -21,3 +21,9 @@ One or two lines per step: the concept, the decision, the trade-off.
 
 - **Ports and adapters:** the drone code calls a `TelemetryPublisher` interface; `MqttTelemetryPublisher` is the only file that imports aiomqtt. Reconnects live in the adapter, so the drone keeps flying while the broker is down and dropped messages show up as gaps in `seq`. Trade-off: one more file, but swapping MQTT for NATS/Kafka touches one place.
 - **Contract testing:** Pydantic builds messages (typed, snake_case in Python, camelCase on the wire) and a test validates its output against the shared JSON Schema. The neutral schema stays the source of truth; CI fails if Python drifts from it. Testing strategy: test behaviour and contracts at the boundaries, not every line.
+
+## Agent workflow · skill + hook
+
+- **Skill when a procedure repeats:** after doing the same step ritual three times, it became the `build-step` skill. Skills load lazily (only name + description sit in context until needed), so they cost almost nothing until used. Trade-off: one more file to keep current.
+- **Deterministic hook vs instruction:** "format your code" in AGENTS.md depends on the model remembering; a PostToolUse hook runs ruff after every edit, always. Same ruff check runs in CI, so hand edits are covered too.
+- **Protected config:** agent config that can execute code (`.claude/` hooks, CI workflows) is reviewed and placed by a human, not written blindly by an agent.

@@ -44,6 +44,10 @@ Jianeng uses this project to learn, and to be able to explain every part of it. 
 
 ## Agent practices
 
+- **One step = the `build-step` skill** (`.claude/skills/build-step/SKILL.md`): the full procedure and definition of done.
+- **Plan before coding:** explore and plan first (Claude Code: plan mode), get Jianeng's OK, then build and verify with evidence.
+- **Keep the context clean:** for open-ended exploration across many files, delegate to a read-only subagent (Claude Code: the built-in Explore agent) and keep only its summary. Use `docs/` files as memory instead of long conversations.
+- **Hooks already active:** git pre-commit runs Gitleaks; a Claude Code PostToolUse hook formats every edited `.py` file with ruff. Don't fight them; if one fails, report it.
 - **Skills:** create one only when a procedure repeats and is worth packaging. Propose it first.
 - **Subagents:** suggest one when a job benefits from an isolated context (e.g. a read-only review). Explain why before using it.
 - **Hooks and MCP:** set up step by step with Jianeng, explaining each piece.

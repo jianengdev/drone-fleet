@@ -30,7 +30,9 @@ class MqttTelemetryPublisher:
         """Runs forever as a background task: connect, wait for a failure, reconnect."""
         while True:
             try:
-                async with aiomqtt.Client(self._host, self._port, identifier=self._client_id) as client:
+                async with aiomqtt.Client(
+                    self._host, self._port, identifier=self._client_id
+                ) as client:
                     self._client = client
                     log.info("Connected to MQTT broker at %s:%s", self._host, self._port)
                     await self._connection_lost.wait()

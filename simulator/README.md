@@ -21,6 +21,7 @@ cd simulator
 uv run drone-simulator                           # start flying
 PYTHONASYNCIODEBUG=1 uv run drone-simulator      # same, with asyncio debug mode: warns if anything blocks the loop
 uv run pytest                                    # tests (navigation + contract)
+uv run ruff format .                             # format (agents get this automatically via a hook)
 ```
 
 Settings (environment variables, defaults in brackets): `MQTT_HOST` [localhost], `MQTT_PORT` [1883].

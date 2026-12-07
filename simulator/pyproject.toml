@@ -16,6 +16,7 @@ drone-simulator = "drone_simulator.main:run"
 dev = [
     "pytest>=9",
     "jsonschema[format]>=4.25",
+    "ruff>=0.17.6",
 ]
 
 [build-system]
@@ -24,3 +25,6 @@ build-backend = "uv_build"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100

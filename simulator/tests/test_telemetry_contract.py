@@ -19,7 +19,9 @@ VALIDATOR = Draft202012Validator(SCHEMA, format_checker=Draft202012Validator.FOR
 
 
 def _sample_message() -> dict:
-    drone = Drone(drone_id="drone-01", waypoints=[Position(39.4555, -0.3510), Position(39.4615, -0.3245)])
+    drone = Drone(
+        drone_id="drone-01", waypoints=[Position(39.4555, -0.3510), Position(39.4615, -0.3245)]
+    )
     drone.advance(1)
     return json.loads(telemetry_from_drone(drone, seq=7).to_json())
 
