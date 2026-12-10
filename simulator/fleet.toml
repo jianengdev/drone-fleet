@@ -1,0 +1,60 @@
+# Fleet config for the simulator. Each [[drones]] = one drone process in Python.
+# All coordinates are WGS84 degrees (lat = north, lon = east).
+# Modes:
+#   waypoints — fly the route in order, then fly straight back to the first point and loop.
+#   patrol    — ping-pong along the route (forward, then back).
+#   random    — wander inside the box.
+
+[[drones]]
+id = "drone-01"
+mode = "waypoints"
+home = { lat = 39.4555, lon = -0.3510 }  # City of Arts and Sciences
+route = [
+    { lat = 39.4555, lon = -0.3510 },  # City of Arts and Sciences
+    { lat = 39.4615, lon = -0.3245 },  # Marina (port)
+    { lat = 39.4766, lon = -0.3752 },  # Plaza de la Virgen (old town)
+]
+
+[[drones]]
+id = "drone-02"
+mode = "waypoints"
+home = { lat = 39.4893, lon = -0.4816 }  # Manises airport
+route = [
+    { lat = 39.4893, lon = -0.4816 },  # Manises airport
+    { lat = 39.5068, lon = -0.4188 },  # Burjassot (university campus)
+    { lat = 39.4615, lon = -0.3245 },  # Marina (port)
+]
+
+[[drones]]
+id = "drone-03"
+mode = "patrol"
+home = { lat = 39.4804, lon = -0.3953 }  # Cabecera park (west end of Turia)
+# Turia riverbed park, roughly west → east.
+route = [
+    { lat = 39.4804, lon = -0.3953 },
+    { lat = 39.4747, lon = -0.3824 },
+    { lat = 39.4730, lon = -0.3700 },
+    { lat = 39.4680, lon = -0.3610 },
+    { lat = 39.4595, lon = -0.3555 },  # near City of Arts
+]
+
+[[drones]]
+id = "drone-04"
+mode = "patrol"
+home = { lat = 39.4595, lon = -0.3555 }  # starts east end
+# Same Turia strip, listed east → west, so drone-04 patrols in the opposite direction to drone-03.
+route = [
+    { lat = 39.4595, lon = -0.3555 },
+    { lat = 39.4680, lon = -0.3610 },
+    { lat = 39.4730, lon = -0.3700 },
+    { lat = 39.4747, lon = -0.3824 },
+    { lat = 39.4804, lon = -0.3953 },
+]
+
+[[drones]]
+id = "drone-05"
+mode = "random"
+home = { lat = 39.4730, lon = -0.3760 }  # starts near Plaza del Ayuntamiento
+speed_mps = 10.0
+# Bounding box over Valencia city centre.
+box = { min_lat = 39.4650, max_lat = 39.4820, min_lon = -0.3900, max_lon = -0.3550 }

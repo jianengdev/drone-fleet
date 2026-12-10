@@ -10,6 +10,7 @@ import pytest
 from jsonschema import Draft202012Validator, ValidationError
 
 from drone_simulator.drone import Drone
+from drone_simulator.movement import WaypointsMovement
 from drone_simulator.navigation import Position
 from drone_simulator.telemetry import telemetry_from_drone, telemetry_topic
 
@@ -19,8 +20,11 @@ VALIDATOR = Draft202012Validator(SCHEMA, format_checker=Draft202012Validator.FOR
 
 
 def _sample_message() -> dict:
+    start = Position(39.4555, -0.3510)
     drone = Drone(
-        drone_id="drone-01", waypoints=[Position(39.4555, -0.3510), Position(39.4615, -0.3245)]
+        drone_id="drone-01",
+        position=start,
+        movement=WaypointsMovement(route=[start, Position(39.4615, -0.3245)]),
     )
     drone.advance(1)
     return json.loads(telemetry_from_drone(drone, seq=7).to_json())

@@ -16,6 +16,16 @@ class Position:
     lon: float  # degrees
 
 
+@dataclass(frozen=True)
+class Box:
+    """An area on the map, aligned to north/south and east/west. Degrees."""
+
+    min_lat: float
+    max_lat: float
+    min_lon: float
+    max_lon: float
+
+
 def _offset_m(start: Position, end: Position) -> tuple[float, float]:
     """East and north distance in metres from start to end."""
     lat_rad = math.radians(start.lat)

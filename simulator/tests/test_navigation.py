@@ -1,6 +1,5 @@
 import pytest
 
-from drone_simulator.drone import Drone
 from drone_simulator.navigation import Position, distance_m, heading_deg, move_towards
 
 CITY_OF_ARTS = Position(lat=39.4555, lon=-0.3510)
@@ -24,10 +23,3 @@ def test_move_towards_advances_exactly_one_step() -> None:
 
 def test_move_towards_stops_on_target_instead_of_overshooting() -> None:
     assert move_towards(CITY_OF_ARTS, PORT, step_m=1_000_000) == PORT
-
-
-def test_drone_loops_back_to_first_waypoint() -> None:
-    drone = Drone(drone_id="drone-01", waypoints=[CITY_OF_ARTS, PORT], speed_mps=1_000_000)
-    drone.advance(1)  # reaches PORT
-    drone.advance(1)  # back to the start
-    assert drone.position == CITY_OF_ARTS

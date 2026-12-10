@@ -1,36 +1,31 @@
-"""One simulated drone: where it is and how it moves. Knows nothing about MQTT."""
+"""One simulated drone: where it is and how fast. Knows nothing about MQTT or routes.
+
+Movement is injected (strategy pattern), so a new mode = a new Movement class,
+not a change to Drone.
+"""
 
 from dataclasses import dataclass, field
+from typing import Literal
 
-from drone_simulator.navigation import Position, heading_deg, move_towards
+from drone_simulator.movement import Movement
+from drone_simulator.navigation import Position
+
+Mode = Literal["patrol", "waypoints", "random"]
+State = Literal["flying", "returning", "charging"]
 
 
 @dataclass
 class Drone:
     drone_id: str
-    waypoints: list[Position]
+    position: Position
+    movement: Movement
+    mode: Mode = "waypoints"
     speed_mps: float = 15.0
     altitude_m: float = 120.0
     battery_pct: float = 100.0  # constant for now; drains from step 4
-    mode: str = "waypoints"
-    state: str = "flying"
-    position: Position = field(init=False)
-    heading_deg: float = field(init=False, default=0.0)
-    _next_waypoint_index: int = field(init=False, default=1)
-
-    def __post_init__(self) -> None:
-        if len(self.waypoints) < 2:
-            raise ValueError("A waypoints drone needs at least 2 waypoints")
-        self.position = self.waypoints[0]
-
-    @property
-    def next_waypoint(self) -> Position:
-        return self.waypoints[self._next_waypoint_index]
+    state: State = "flying"
+    heading_deg: float = field(default=0.0)
 
     def advance(self, elapsed_s: float) -> None:
-        """Fly for elapsed_s seconds towards the next waypoint, looping back to the first."""
-        target = self.next_waypoint
-        self.heading_deg = heading_deg(self.position, target)
-        self.position = move_towards(self.position, target, self.speed_mps * elapsed_s)
-        if self.position == target:
-            self._next_waypoint_index = (self._next_waypoint_index + 1) % len(self.waypoints)
+        """Delegate one tick of movement to the current strategy."""
+        self.movement.step(self, elapsed_s)
